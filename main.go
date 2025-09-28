@@ -13,44 +13,44 @@ import (
 
 func main() {
 	type Comment struct {
-	CommentID int `json:"comment_id"`
-	ArticleID int `json:"article_id"`
-	Message   string `json:"message"`
+		CommentID int       `json:"comment_id"`
+		ArticleID int       `json:"article_id"`
+		Message   string    `json:"message"`
 		CreatedAt time.Time `json:"created_at"`
 	}
 
 	type Article struct {
-		ID          int `json:"article_id"`
-		Title       string `json:"title"`
-		Contents    string `json:"contents"`
-		UserName    string `json:"user_name"`
-		NiceNum     int `json:"nice"`
+		ID          int       `json:"article_id"`
+		Title       string    `json:"title"`
+		Contents    string    `json:"contents"`
+		UserName    string    `json:"user_name"`
+		NiceNum     int       `json:"nice"`
 		CommentList []Comment `json:"comments"`
 		CreatedAt   time.Time `json:"created_at"`
 	}
 
-	comment1:= Comment {
+	comment1 := Comment{
 		CommentID: 1,
 		ArticleID: 1,
-		Message: "Great article!",
+		Message:   "Great article!",
 		CreatedAt: time.Now(),
 	}
 
-	comment2 := Comment {
+	comment2 := Comment{
 		CommentID: 2,
 		ArticleID: 1,
-		Message: "Thanks for sharing!",
+		Message:   "Thanks for sharing!",
 		CreatedAt: time.Now(),
 	}
 
-	article := Article {
-		ID: 1,
-		Title: "My First Blog Post",
-		Contents: "This is the content of my first blog post.",
-		UserName: "YukiAminaka",
-		NiceNum: 10,
+	article := Article{
+		ID:          1,
+		Title:       "My First Blog Post",
+		Contents:    "This is the content of my first blog post.",
+		UserName:    "YukiAminaka",
+		NiceNum:     10,
 		CommentList: []Comment{comment1, comment2},
-		CreatedAt: time.Now(),
+		CreatedAt:   time.Now(),
 	}
 
 	jsonData, err := json.Marshal(article)
