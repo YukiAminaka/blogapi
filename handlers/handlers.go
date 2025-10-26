@@ -26,13 +26,8 @@ func PostArticleHandler(w http.ResponseWriter, req *http.Request) {
 	}
 	
 	article := reqAricle
-	jsonData, err := json.Marshal(article)
-	if err != nil {
-		http.Error(w, "fail to encode json\n", http.StatusInternalServerError)
-		return
-	}
-
-	w.Write(jsonData)
+	
+	json.NewEncoder(w).Encode(article)
 }
 
 func ArticleListHandler(w http.ResponseWriter, req *http.Request) {
